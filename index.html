@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loudoun Auto Repair | Leesburg, VA | Trusted Auto Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: "#f0f4f8",
+                100: "#dce4ed",
+                200: "#b8c9db",
+                300: "#8aa7c0",
+                400: "#5a85a3",
+                500: "#3d6a89",
+                600: "#2b5270",
+                700: "#24435c",
+                800: "#1a3347",
+                900: "#0f202f",
+                950: "#0a141e",
+              },
+              accent: {
+                500: "#e8590c",
+                600: "#d04a08",
+                700: "#b83b04",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              display: ["Lexend", "Inter", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lexend:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        scroll-behavior: smooth;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      .dark-glass {
+        background: rgba(15, 32, 47, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .hero-overlay {
+        background: linear-gradient(
+          135deg,
+          rgba(15, 32, 47, 0.88) 0%,
+          rgba(26, 51, 71, 0.78) 40%,
+          rgba(61, 106, 137, 0.55) 100%
+        );
+      }
+      .service-card:hover .service-icon {
+        transform: scale(1.15);
+        transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+      }
+      .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.18);
+        border-color: #3d6a89;
+      }
+      .service-card {
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      .star-glow {
+        filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.5));
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #e8590c 0%, #d04a08 100%);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(232, 89, 12, 0.35);
+      }
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #f0681f 0%, #e8590c 100%);
+        box-shadow: 0 8px 28px rgba(232, 89, 12, 0.5);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        border: 2px solid #ffffff;
+        transition: all 0.3s ease;
+      }
+      .btn-outline:hover {
+        background: #ffffff;
+        color: #0f202f;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(255, 255, 255, 0.2);
+      }
+      .review-bar {
+        background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+        height: 4px;
+        border-radius: 2px;
+      }
+      .animate-float {
+        animation: float 5s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      .animate-pulse-soft {
+        animation: pulseSoft 2.5s ease-in-out infinite;
+      }
+      @keyframes pulseSoft {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+      .nav-blur {
+        background: rgba(15, 32, 47, 0.82);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      .mobile-menu.open {
+        max-height: 600px;
+      }
+      .badge-claimed {
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        box-shadow: 0 2px 10px rgba(5, 150, 105, 0.3);
+      }
+      .testimonial-dot.active {
+        background: #e8590c;
+        width: 28px;
+        border-radius: 4px;
+      }
+      .testimonial-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #8aa7c0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .about-card {
+        transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      .about-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+      }
+      .manager-avatar {
+        background: linear-gradient(135deg, #e8590c 0%, #f0681f 100%);
+        box-shadow: 0 8px 25px rgba(232, 89, 12, 0.3);
+      }
+      .timeline-dot {
+        box-shadow: 0 0 0 4px rgba(232, 89, 12, 0.15);
+      }
+      .history-border {
+        border-left: 3px solid #e8590c;
+        padding-left: 1.5rem;
+        position: relative;
+      }
+      .history-border::before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 0;
+        width: 15px;
+        height: 15px;
+        background: #e8590c;
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 font-sans antialiased text-gray-800">
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="fixed top-0 left-0 w-full z-50 nav-blur" id="navbar">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3 group">
+            <div
+              class="w-10 h-10 lg:w-11 lg:h-11 bg-accent-500 rounded-lg flex items-center justify-center shadow-lg shadow-accent-500/30 transition-transform group-hover:scale-105"
+            >
+              <i class="fas fa-wrench text-white text-lg lg:text-xl"></i>
+            </div>
+            <div class="hidden sm:block">
+              <span
+                class="text-white font-display font-bold text-lg lg:text-xl tracking-tight leading-tight block"
+                >Loudoun</span
+              >
+              <span
+                class="text-gray-300 text-xs tracking-widest uppercase font-semibold"
+                >Auto Repair</span
+              >
+            </div>
+          </a>
+
+          <!-- Desktop Links -->
+          <div class="hidden lg:flex items-center gap-7">
+            <a
+              href="#home"
+              class="text-gray-200 hover:text-white font-medium text-sm tracking-wide transition-colors"
+              >Home</a
+            >
+            <a
+              href="#services"
+              class="text-gray-200 hover:text-white font-medium text-sm tracking-wide transition-colors"
+              >Services</a
+            >
+            <a
+              href="#about"
+              class="text-gray-200 hover:text-white font-medium text-sm tracking-wide transition-colors"
+              >About</a
+            >
+            <a
+              href="#reviews"
+              class="text-gray-200 hover:text-white font-medium text-sm tracking-wide transition-colors"
+              >Reviews</a
+            >
+            <a
+              href="#gallery"
+              class="text-gray-200 hover:text-white font-medium text-sm tracking-wide transition-colors"
+              >Gallery</a
+            >
+            <a
+              href="#contact"
+              class="text-gray-200 hover:text-white font-medium text-sm tracking-wide transition-colors"
+              >Contact</a
+            >
+          </div>
+
+          <!-- CTA & Mobile Toggle -->
+          <div class="flex items-center gap-4">
+            <a
+              href="tel:+15715551234"
+              class="hidden md:inline-flex items-center gap-2 btn-primary text-white px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide"
+            >
+              <i class="fas fa-phone-alt text-xs"></i> (571) 555-1234
+            </a>
+            <button
+              id="mobileToggle"
+              class="lg:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+              aria-label="Toggle menu"
+            >
+              <i class="fas fa-bars text-2xl"></i>
+            </button>
+          </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu lg:hidden" id="mobileMenu">
+          <div class="flex flex-col gap-2 pb-4 pt-1">
+            <a
+              href="#home"
+              class="text-gray-200 hover:text-white py-3 px-4 rounded-lg hover:bg-white/5 transition-colors font-medium"
+              >Home</a
+            >
+            <a
+              href="#services"
+              class="text-gray-200 hover:text-white py-3 px-4 rounded-lg hover:bg-white/5 transition-colors font-medium"
+              >Services</a
+            >
+            <a
+              href="#about"
+              class="text-gray-200 hover:text-white py-3 px-4 rounded-lg hover:bg-white/5 transition-colors font-medium"
+              >About</a
+            >
+            <a
+              href="#reviews"
+              class="text-gray-200 hover:text-white py-3 px-4 rounded-lg hover:bg-white/5 transition-colors font-medium"
+              >Reviews</a
+            >
+            <a
+              href="#gallery"
+              class="text-gray-200 hover:text-white py-3 px-4 rounded-lg hover:bg-white/5 transition-colors font-medium"
+              >Gallery</a
+            >
+            <a
+              href="#contact"
+              class="text-gray-200 hover:text-white py-3 px-4 rounded-lg hover:bg-white/5 transition-colors font-medium"
+              >Contact</a
+            >
+            <a
+              href="tel:+15715551234"
+              class="btn-primary text-white text-center py-3 px-5 rounded-full font-semibold mt-2"
+            >
+              <i class="fas fa-phone-alt mr-2"></i> Call Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section
+      id="home"
+      class="relative min-h-[90vh] lg:min-h-screen flex items-center overflow-hidden bg-brand-950"
+    >
+      <!-- Background Image with Overlay -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="assets/images/1.jpg"
+          alt="Loudoun Auto Repair shop"
+          class="w-full h-full object-cover opacity-45"
+          loading="eager"
+        />
+        <div class="absolute inset-0 hero-overlay"></div>
+      </div>
+
+      <!-- Floating badge -->
+      <div
+        class="absolute top-28 lg:top-36 right-6 lg:right-16 z-10 animate-float hidden lg:block"
+      >
+        <div
+          class="glass-card rounded-2xl px-5 py-4 shadow-2xl flex items-center gap-3"
+        >
+          <div
+            class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center shadow-lg star-glow"
+          >
+            <i class="fas fa-star text-white text-lg"></i>
+          </div>
+          <div>
+            <p class="text-brand-900 font-bold text-xl leading-none">2.9</p>
+            <p class="text-brand-600 text-xs font-medium">66 Reviews</p>
+            <div class="flex text-yellow-500 text-xs mt-0.5">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i
+              ><i class="far fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div
+        class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 w-full"
+      >
+        <div class="max-w-2xl">
+          <!-- Claimed Badge -->
+          <div
+            class="inline-flex items-center gap-2 badge-claimed text-white px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-6 animate-pulse-soft"
+          >
+            <i class="fas fa-check-circle"></i> Claimed Business
+          </div>
+
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-extrabold text-white leading-tight tracking-tight mb-6"
+          >
+            Expert Auto Repair <br class="hidden sm:block" />
+            <span class="text-accent-500">You Can Trust</span>
+          </h1>
+          <p
+            class="text-lg lg:text-xl text-gray-300 mb-8 max-w-lg leading-relaxed"
+          >
+            Serving Leesburg, VA with premium body shop services, smog checks,
+            and complete auto diagnostics. ASE-certified since 1985.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="#contact"
+              class="btn-primary text-white px-8 py-4 rounded-full text-base font-semibold tracking-wide inline-flex items-center gap-2"
+            >
+              Get Free Estimate <i class="fas fa-arrow-right"></i>
+            </a>
+            <a
+              href="#services"
+              class="btn-outline text-white px-8 py-4 rounded-full text-base font-semibold tracking-wide inline-flex items-center gap-2"
+            >
+              View Services <i class="fas fa-cog"></i>
+            </a>
+          </div>
+
+          <!-- Trust indicators -->
+          <div
+            class="flex flex-wrap items-center gap-6 mt-10 text-gray-400 text-sm"
+          >
+            <div class="flex items-center gap-2">
+              <i class="fas fa-clock text-accent-500"></i>
+              <span>Open 8:00 AM – 6:00 PM</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-map-marker-alt text-accent-500"></i>
+              <span>Leesburg, VA</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fas fa-certificate text-green-500"></i>
+              <span>ASE-Certified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom gradient fade -->
+      <div
+        class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-gray-50 to-transparent z-10"
+      ></div>
+    </section>
+
+    <!-- ========== REVIEW SUMMARY BAR ========== -->
+    <section
+      class="bg-white border-b border-gray-200 sticky top-16 lg:top-20 z-30 shadow-sm"
+      id="reviews"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="text-center">
+              <p
+                class="text-3xl lg:text-4xl font-display font-extrabold text-brand-800"
+              >
+                2.9
+              </p>
+              <div
+                class="flex text-yellow-500 text-sm gap-0.5 justify-center mt-1"
+              >
+                <i class="fas fa-star"></i><i class="fas fa-star"></i
+                ><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i
+                ><i class="far fa-star"></i>
+              </div>
+            </div>
+            <div class="h-10 w-px bg-gray-200"></div>
+            <div>
+              <p class="text-sm text-gray-500 font-medium">
+                Based on <strong class="text-brand-800">66 reviews</strong>
+              </p>
+              <p class="text-xs text-gray-400">Updated 1 month ago</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sm text-gray-500"
+              >Do you recommend this business?</span
+            >
+            <button
+              class="bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-semibold hover:bg-green-100 transition-colors border border-green-200"
+            >
+              <i class="fas fa-thumbs-up mr-1"></i> Yes
+            </button>
+            <button
+              class="bg-gray-50 text-gray-600 px-4 py-2 rounded-full text-sm font-semibold hover:bg-gray-100 transition-colors border border-gray-200"
+            >
+              <i class="fas fa-thumbs-down mr-1"></i> No
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section id="services" class="py-20 lg:py-28 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span
+            class="text-accent-600 font-semibold text-sm tracking-widest uppercase"
+            >What We Offer</span
+          >
+          <h2
+            class="text-3xl lg:text-5xl font-display font-extrabold text-brand-900 mt-3 mb-4"
+          >
+            Services Offered
+          </h2>
+          <p class="text-gray-500 max-w-xl mx-auto">
+            Verified by Business — All services performed by ASE-certified
+            technicians with top-grade equipment.
+          </p>
+        </div>
+
+        <!-- Services Grid -->
+        <div
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5"
+          id="servicesGrid"
+        >
+          <!-- JS will populate -->
+        </div>
+
+        <!-- Show More -->
+        <div class="text-center mt-10">
+          <button
+            id="showMoreBtn"
+            class="inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-accent-600 transition-colors border-b-2 border-brand-300 hover:border-accent-500 pb-1"
+          >
+            Show All 24 Services <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT / FROM THE BUSINESS SECTION ========== -->
+    <section id="about" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span
+            class="text-accent-600 font-semibold text-sm tracking-widest uppercase"
+            >From the Business</span
+          >
+          <h2
+            class="text-3xl lg:text-5xl font-display font-extrabold text-brand-900 mt-3 mb-4"
+          >
+            Our Story & Values
+          </h2>
+          <p class="text-gray-500 max-w-xl mx-auto">
+            Learn more about Loudoun Auto Repair — our specialties, history, and
+            the people behind our service.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 lg:gap-10">
+          <!-- Specialties Card -->
+          <div
+            class="about-card bg-gray-50 rounded-2xl p-7 lg:p-8 border border-gray-100 shadow-md lg:col-span-2 flex flex-col"
+          >
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-11 h-11 bg-accent-500 rounded-xl flex items-center justify-center shadow-md"
+              >
+                <i class="fas fa-star text-white text-lg"></i>
+              </div>
+              <h3
+                class="text-xl lg:text-2xl font-display font-bold text-brand-800"
+              >
+                Specialties
+              </h3>
+            </div>
+            <p
+              class="text-gray-600 leading-relaxed text-sm lg:text-base flex-grow"
+            >
+              Loudoun Auto Repair is an
+              <strong class="text-brand-700"
+                >ASE-certified full service auto shop</strong
+              >
+              in Leesburg, VA. Our technicians and mechanics are industry
+              qualified to meet your auto repair and maintenance needs. Whether
+              you are well-versed in automobile operations or need help with
+              minor adjustments we are here to help you. We offer many services
+              such as: diagnosing problems, brake repair, timing belt, exhaust
+              system, suspension and shocks, factory recommended scheduled
+              maintenance, alignment, air conditioning service, VA safety
+              inspection, emissions inspection and repair, tune up, engine and
+              transmission service, body work, oil change, tire repair, and
+              electrical.
+            </p>
+            <p class="text-gray-600 leading-relaxed text-sm lg:text-base mt-4">
+              If you are looking for an auto repair shop that will deliver
+              <strong class="text-brand-700"
+                >quality work at reasonable prices</strong
+              >
+              you are at the right place. You can be assured that you will get a
+              thorough and accurate assessment of your vehicle's condition. Even
+              if you just need routine maintenance, Loudoun Auto Repair is the
+              place to go.
+            </p>
+            <div
+              class="mt-5 pt-4 border-t border-gray-200 flex items-center gap-2 text-xs text-brand-500 font-medium"
+            >
+              <i class="fas fa-check-circle text-green-500"></i> ASE-Certified
+              <span class="text-gray-300">|</span>
+              <i class="fas fa-check-circle text-green-500"></i> Full Service
+              Auto Shop
+              <span class="text-gray-300">|</span>
+              <i class="fas fa-check-circle text-green-500"></i> Quality Work
+              Guaranteed
+            </div>
+          </div>
+
+          <!-- History Card -->
+          <div
+            class="about-card bg-brand-900 rounded-2xl p-7 lg:p-8 shadow-xl flex flex-col justify-center text-white relative overflow-hidden"
+          >
+            <div
+              class="absolute top-0 right-0 w-32 h-32 bg-accent-500/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"
+            ></div>
+            <div class="relative z-10">
+              <div class="flex items-center gap-3 mb-5">
+                <div
+                  class="w-11 h-11 bg-white/15 rounded-xl flex items-center justify-center backdrop-blur-sm"
+                >
+                  <i class="fas fa-calendar-check text-white text-lg"></i>
+                </div>
+                <h3
+                  class="text-xl lg:text-2xl font-display font-bold text-white"
+                >
+                  History
+                </h3>
+              </div>
+              <div class="history-border">
+                <p
+                  class="text-3xl lg:text-4xl font-display font-extrabold text-accent-500 mb-2"
+                >
+                  Est. 1985
+                </p>
+                <p class="text-gray-300 leading-relaxed text-sm lg:text-base">
+                  Loudoun Auto Repair was founded in 1985. Vahid purchased it
+                  from a friend, knowing he could take it on and make it better.
+                  With
+                  <strong class="text-white">30 years in business</strong> we
+                  look forward to many more.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center gap-2 text-xs text-gray-400">
+                <span
+                  class="w-2 h-2 bg-accent-500 rounded-full animate-pulse-soft"
+                ></span>
+                Over three decades of trusted service
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meet the Manager -->
+        <div class="mt-8 lg:mt-10">
+          <div
+            class="about-card bg-gray-50 rounded-2xl p-7 lg:p-10 border border-gray-100 shadow-md flex flex-col lg:flex-row gap-7 lg:gap-10 items-center"
+          >
+            <div class="flex-shrink-0">
+              <div
+                class="manager-avatar w-24 h-24 lg:w-28 lg:h-28 rounded-full flex items-center justify-center text-white font-display font-bold text-4xl lg:text-5xl"
+              >
+                V
+              </div>
+            </div>
+            <div class="flex-grow text-center lg:text-left">
+              <span
+                class="text-accent-600 font-semibold text-xs tracking-widest uppercase"
+                >Meet the Manager</span
+              >
+              <h3
+                class="text-2xl lg:text-3xl font-display font-bold text-brand-800 mt-1 mb-2"
+              >
+                Vahid M.
+              </h3>
+              <p class="text-brand-500 font-medium text-sm mb-3">
+                Business Owner & Manager
+              </p>
+              <p
+                class="text-gray-600 leading-relaxed text-sm lg:text-base max-w-3xl"
+              >
+                Vahid took over Loudoun Auto Repair from a friend. He knew he
+                could make it wonderful and he did. He takes pride in the
+                personal care that Loudoun Auto Repair puts into every
+                transaction. We always treat people with care and respect. We
+                hope you have such a wonderful experience here that you'll keep
+                coming back.
+              </p>
+              <div
+                class="mt-4 flex flex-wrap items-center gap-3 justify-center lg:justify-start"
+              >
+                <span
+                  class="inline-flex items-center gap-1.5 bg-green-50 text-green-700 px-3 py-1.5 rounded-full text-xs font-semibold border border-green-200"
+                >
+                  <i class="fas fa-handshake"></i> Personal Care
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 px-3 py-1.5 rounded-full text-xs font-semibold border border-brand-200"
+                >
+                  <i class="fas fa-heart"></i> Customer Focused
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 bg-yellow-50 text-yellow-700 px-3 py-1.5 rounded-full text-xs font-semibold border border-yellow-200"
+                >
+                  <i class="fas fa-award"></i> 30+ Years Experience
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY SECTION ========== -->
+    <section id="gallery" class="py-20 lg:py-28 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span
+            class="text-accent-600 font-semibold text-sm tracking-widest uppercase"
+            >Visual Tour</span
+          >
+          <h2
+            class="text-3xl lg:text-5xl font-display font-extrabold text-brand-900 mt-3 mb-4"
+          >
+            Photos & Videos
+          </h2>
+          <p class="text-gray-500 max-w-xl mx-auto">
+            See all 6 photos from our facility in Leesburg, VA.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
+          <div
+            class="rounded-2xl overflow-hidden shadow-lg group cursor-pointer relative aspect-[4/3]"
+          >
+            <img
+              src="assets/images/2.jpg"
+              alt="Shop interior"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"
+            ></div>
+          </div>
+          <div
+            class="rounded-2xl overflow-hidden shadow-lg group cursor-pointer relative aspect-[4/3]"
+          >
+            <img
+              src="assets/images/3.jpg"
+              alt="Diagnostic equipment"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"
+            ></div>
+          </div>
+          <div
+            class="rounded-2xl overflow-hidden shadow-lg group cursor-pointer relative aspect-[4/3]"
+          >
+            <img
+              src="assets/images/4.jpg"
+              alt="Car lift"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"
+            ></div>
+          </div>
+          <div
+            class="rounded-2xl overflow-hidden shadow-lg group cursor-pointer relative aspect-[4/3]"
+          >
+            <img
+              src="assets/images/5.jpg"
+              alt="Repair work"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"
+            ></div>
+          </div>
+          <div
+            class="rounded-2xl overflow-hidden shadow-lg group cursor-pointer relative aspect-[4/3]"
+          >
+            <img
+              src="assets/images/6.jpg"
+              alt="Engine bay"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"
+            ></div>
+          </div>
+          <div
+            class="rounded-2xl overflow-hidden shadow-lg group cursor-pointer relative aspect-[4/3]"
+          >
+            <img
+              src="assets/images/1.jpg"
+              alt="Auto repair bay"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition-colors"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TESTIMONIAL / CTA SECTION ========== -->
+    <section class="py-20 lg:py-28 bg-brand-900 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div
+          class="absolute top-10 left-10 w-64 h-64 bg-accent-500 rounded-full blur-3xl"
+        ></div>
+        <div
+          class="absolute bottom-10 right-10 w-80 h-80 bg-blue-400 rounded-full blur-3xl"
+        ></div>
+      </div>
+      <div
+        class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+      >
+        <i
+          class="fas fa-quote-right text-5xl text-accent-500 mb-6 opacity-70"
+        ></i>
+        <p
+          class="text-2xl lg:text-3xl text-white font-display font-semibold leading-relaxed mb-8"
+          id="testimonialText"
+        >
+          "They even gave me this sweet pen! Great service and attention to
+          detail. My go-to shop in Leesburg."
+        </p>
+        <div class="flex items-center justify-center gap-4 mb-6">
+          <div
+            class="w-12 h-12 bg-accent-500 rounded-full flex items-center justify-center text-white font-bold text-lg"
+          >
+            J
+          </div>
+          <div class="text-left">
+            <p class="text-white font-semibold">Local Customer</p>
+            <p class="text-gray-400 text-sm">Leesburg, VA</p>
+          </div>
+        </div>
+        <div class="flex justify-center gap-3" id="testimonialDots">
+          <span class="testimonial-dot active" data-index="0"></span>
+          <span class="testimonial-dot" data-index="1"></span>
+          <span class="testimonial-dot" data-index="2"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT / CTA SECTION ========== -->
+    <section id="contact" class="py-20 lg:py-28 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div>
+            <span
+              class="text-accent-600 font-semibold text-sm tracking-widest uppercase"
+              >Get In Touch</span
+            >
+            <h2
+              class="text-3xl lg:text-5xl font-display font-extrabold text-brand-900 mt-3 mb-6"
+            >
+              Ready to Get Back <br />on the Road?
+            </h2>
+            <p class="text-gray-600 mb-8 leading-relaxed">
+              From bumper repair to smog checks — our ASE-certified team is
+              ready to serve you. Stop by or give us a call during business
+              hours.
+            </p>
+
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-11 h-11 bg-brand-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                >
+                  <i class="fas fa-map-marker-alt text-brand-700 text-lg"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-brand-800">Location</p>
+                  <p class="text-gray-500">Leesburg, VA 20175</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-11 h-11 bg-brand-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                >
+                  <i class="fas fa-clock text-brand-700 text-lg"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-brand-800">Business Hours</p>
+                  <p class="text-gray-500">Open 8:00 AM – 6:00 PM</p>
+                  <p class="text-xs text-gray-400 mt-1">Updated 1 month ago</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-11 h-11 bg-brand-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                >
+                  <i class="fas fa-phone-alt text-brand-700 text-lg"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-brand-800">Phone</p>
+                  <a
+                    href="tel:+15715551234"
+                    class="text-accent-600 font-semibold hover:underline"
+                    >(571) 555-1234</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="tel:+15715551234"
+              class="btn-primary text-white px-10 py-4 rounded-full text-base font-semibold tracking-wide inline-flex items-center gap-2 mt-8"
+            >
+              <i class="fas fa-phone-alt"></i> Call for Free Estimate
+            </a>
+          </div>
+
+          <!-- Quick Contact Form -->
+          <div class="glass-card rounded-3xl p-8 lg:p-10 shadow-2xl">
+            <h3 class="text-xl font-display font-bold text-brand-800 mb-6">
+              Send Us a Message
+            </h3>
+            <form class="space-y-5" id="contactForm">
+              <div>
+                <label class="block text-sm font-semibold text-brand-700 mb-1.5"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  placeholder="John Doe"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-400 focus:ring-2 focus:ring-brand-200 outline-none transition-all bg-white/80"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-brand-700 mb-1.5"
+                  >Phone Number</label
+                >
+                <input
+                  type="tel"
+                  placeholder="(571) 555-0000"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-400 focus:ring-2 focus:ring-brand-200 outline-none transition-all bg-white/80"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-brand-700 mb-1.5"
+                  >Service Needed</label
+                >
+                <select
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-400 focus:ring-2 focus:ring-brand-200 outline-none transition-all bg-white/80 text-gray-600"
+                >
+                  <option value="">Select a service...</option>
+                  <option>Bumper Repair</option>
+                  <option>Oil Change</option>
+                  <option>Brake Repair</option>
+                  <option>Smog Check</option>
+                  <option>Engine Diagnosis</option>
+                  <option>Transmission Repair</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                class="btn-primary text-white w-full py-3.5 rounded-xl font-semibold text-base tracking-wide"
+              >
+                Request Appointment <i class="fas fa-calendar-check ml-2"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-brand-950 text-gray-400 pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-10 mb-12">
+          <div class="md:col-span-2">
+            <div class="flex items-center gap-3 mb-5">
+              <div
+                class="w-10 h-10 bg-accent-500 rounded-lg flex items-center justify-center shadow-lg"
+              >
+                <i class="fas fa-wrench text-white"></i>
+              </div>
+              <span class="text-white font-display font-bold text-xl"
+                >Loudoun Auto Repair</span
+              >
+            </div>
+            <p class="text-sm leading-relaxed max-w-sm">
+              Your trusted ASE-certified auto repair & body shop in Leesburg,
+              VA. Smog checks, diagnostics, and full-service maintenance since
+              1985.
+            </p>
+            <div class="flex gap-4 mt-5">
+              <a
+                href="#"
+                class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent-500 transition-colors text-white"
+                ><i class="fab fa-facebook-f text-sm"></i
+              ></a>
+              <a
+                href="#"
+                class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent-500 transition-colors text-white"
+                ><i class="fab fa-instagram text-sm"></i
+              ></a>
+              <a
+                href="#"
+                class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent-500 transition-colors text-white"
+                ><i class="fab fa-google text-sm"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <a href="#home" class="hover:text-white transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#services" class="hover:text-white transition-colors"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a href="#about" class="hover:text-white transition-colors"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="#reviews" class="hover:text-white transition-colors"
+                  >Reviews</a
+                >
+              </li>
+              <li>
+                <a href="#gallery" class="hover:text-white transition-colors"
+                  >Gallery</a
+                >
+              </li>
+              <li>
+                <a href="#contact" class="hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-4">Business Info</h4>
+            <ul class="space-y-2.5 text-sm">
+              <li>
+                <i class="fas fa-check-circle text-green-500 mr-2"></i> Claimed
+                Business
+              </li>
+              <li>
+                <i class="fas fa-certificate text-blue-400 mr-2"></i>
+                ASE-Certified
+              </li>
+              <li>
+                <i class="fas fa-star text-yellow-500 mr-2"></i> 2.9 Rating (66
+                reviews)
+              </li>
+              <li><i class="fas fa-clock mr-2"></i> 8:00 AM – 6:00 PM</li>
+              <li><i class="fas fa-calendar-check mr-2"></i> Est. 1985</li>
+              <li><i class="fas fa-map-marker-alt mr-2"></i> Leesburg, VA</li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm"
+        >
+          <p>&copy; 2026 Loudoun Auto Repair. All rights reserved.</p>
+          <p class="text-xs">Body Shops · Auto Repair · Smog Check Stations</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+      // ===== SERVICES DATA =====
+      const allServices = [
+        "Bumper repair",
+        "Engine oil light diagnosis",
+        "Auto noise diagnosis",
+        "Auto no-start diagnosis",
+        "Auto diagnosis or inspection",
+        "Auto pre-purchase inspection",
+        "Oil changes",
+        "Auto brake repair",
+        "Auto HVAC repair",
+        "Auto transmission repair",
+        "Routine automotive maintenance",
+        "Transmission leak inspection",
+        "Check engine light",
+        "Auto general diagnosis",
+        "Tire Pressure Monitoring System diagnosis",
+        "Auto vibration diagnosis",
+        "Auto frame testing",
+        "Auto maintenance",
+        "Auto repairs",
+        "Auto engine repair",
+        "Auto steering and suspension repair",
+        "Auto wheel and tire repair",
+        "Smog check",
+        "Rear-end damage",
+      ];
+
+      const servicesGrid = document.getElementById("servicesGrid");
+      const showMoreBtn = document.getElementById("showMoreBtn");
+      let showingAll = false;
+      const initialCount = 12;
+
+      function renderServices(count) {
+        servicesGrid.innerHTML = "";
+        const servicesToShow = allServices.slice(0, count);
+        servicesToShow.forEach((service) => {
+          const card = document.createElement("div");
+          card.className =
+            "service-card bg-white rounded-2xl p-5 lg:p-6 shadow-md border border-gray-100 cursor-pointer group flex flex-col items-start gap-3";
+          card.innerHTML = `
+                        <div class="service-icon w-10 h-10 bg-brand-50 rounded-xl flex items-center justify-center text-brand-600 transition-transform">
+                            <i class="fas fa-check-circle text-lg"></i>
+                        </div>
+                        <p class="font-semibold text-brand-800 text-sm lg:text-base leading-snug">${service}</p>
+                        <span class="text-xs text-accent-600 font-medium mt-auto flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            Learn more <i class="fas fa-arrow-right text-[10px]"></i>
+                        </span>
+                    `;
+          servicesGrid.appendChild(card);
+        });
+      }
+
+      // Initial render
+      renderServices(initialCount);
+
+      showMoreBtn.addEventListener("click", () => {
+        if (showingAll) {
+          renderServices(initialCount);
+          showMoreBtn.innerHTML =
+            'Show All 24 Services <i class="fas fa-chevron-down text-xs"></i>';
+          showingAll = false;
+          document
+            .getElementById("services")
+            .scrollIntoView({ behavior: "smooth" });
+        } else {
+          renderServices(allServices.length);
+          showMoreBtn.innerHTML =
+            'Show Less <i class="fas fa-chevron-up text-xs"></i>';
+          showingAll = true;
+        }
+      });
+
+      // ===== MOBILE MENU TOGGLE =====
+      const mobileToggle = document.getElementById("mobileToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("open");
+        const icon = mobileToggle.querySelector("i");
+        if (mobileMenu.classList.contains("open")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      });
+
+      // Close mobile menu on link click
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          const icon = mobileToggle.querySelector("i");
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        });
+      });
+
+      // ===== TESTIMONIAL SLIDER =====
+      const testimonials = [
+        '"They even gave me this sweet pen! Great service and attention to detail. My go-to shop in Leesburg."',
+        '"Honest pricing and quick turnaround. They diagnosed my check engine light within the hour. Highly recommend!"',
+        '"Brought my car in for a smog check and bumper repair. Professional team and the facility is spotless."',
+      ];
+      const testimonialText = document.getElementById("testimonialText");
+      const dots = document.querySelectorAll(
+        "#testimonialDots .testimonial-dot",
+      );
+      let currentTestimonial = 0;
+      let autoSlideInterval;
+
+      function updateTestimonial(index) {
+        currentTestimonial = index;
+        testimonialText.style.opacity = "0";
+        testimonialText.style.transition = "opacity 0.3s ease";
+        setTimeout(() => {
+          testimonialText.textContent = testimonials[index];
+          testimonialText.style.opacity = "1";
+        }, 300);
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === index);
+        });
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const index = parseInt(dot.getAttribute("data-index"));
+          updateTestimonial(index);
+          resetAutoSlide();
+        });
+      });
+
+      function autoSlide() {
+        const next = (currentTestimonial + 1) % testimonials.length;
+        updateTestimonial(next);
+      }
+
+      function resetAutoSlide() {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(autoSlide, 4500);
+      }
+
+      // Start auto-slide
+      autoSlideInterval = setInterval(autoSlide, 4500);
+
+      // ===== NAVBAR SCROLL EFFECT =====
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("shadow-xl");
+        } else {
+          navbar.classList.remove("shadow-xl");
+        }
+      });
+
+      // ===== CONTACT FORM =====
+      const contactForm = document.getElementById("contactForm");
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const btn = contactForm.querySelector('button[type="submit"]');
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML =
+          '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fas fa-check mr-2"></i> Request Sent!';
+          btn.classList.add("bg-green-600");
+          setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.classList.remove("bg-green-600");
+            btn.disabled = false;
+            contactForm.reset();
+          }, 2500);
+        }, 1200);
+      });
+
+      // ===== SMOOTH SCROLL FOR ALL ANCHOR LINKS =====
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href === "#") return;
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const offset = 80;
+            const position =
+              target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: position, behavior: "smooth" });
+          }
+        });
+      });
+
+      console.log(
+        "%c🚗 Loudoun Auto Repair %cWebsite Ready",
+        "font-size:18px; font-weight:bold; color:#e8590c;",
+        "color:#3d6a89;",
+      );
+      console.log(
+        "%cServing Leesburg, VA | Open 8AM-6PM | 2.9★ (66 Reviews) | Est. 1985",
+        "font-size:12px; color:#6b7280;",
+      );
+    </script>
+  </body>
+</html>
